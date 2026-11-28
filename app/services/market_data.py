@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from app.clients import coingecko
 from app.repositories import users as users_repository
-
+from app import data
 class InvalidCoinSymbolError(Exception):
     pass
 
@@ -41,3 +41,7 @@ async def get_coins(coin_symbols: list[str]):
         raise InvalidCoinSymbolError
 
     return coins
+
+
+def get_trading_pairs():
+    return data.symbols

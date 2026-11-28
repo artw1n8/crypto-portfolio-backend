@@ -49,3 +49,17 @@ class AssetRead (BaseModel):
     buy_price: Decimal = Field(gt=0)
     buy_date: datetime
     current_price: Decimal = Field(gt=0)
+
+
+class AlertCreate (BaseModel):
+    coin_symbol: str = Field(min_length=2, max_length=72)
+    target_price: Decimal = Field(gt=0)
+
+class AlertRead(BaseModel):
+    id: int
+    coin_symbol: str = Field(min_length=2, max_length=72)
+    target_price: Decimal = Field(gt=0)
+    is_active: bool
+
+    model_config = ConfigDict(from_attributes=True)
+

@@ -11,7 +11,7 @@ from app.dependency import get_current_user
 router = APIRouter()
 
 
-@router.post("/register", response_model=TokenResponse, status_code=201)
+@router.post("/users/register", response_model=TokenResponse, status_code=201)
 def register_user(data: UserCreate, db: Session = Depends(get_db)):
     try:
         user = users_service.register_user(
@@ -31,7 +31,7 @@ def register_user(data: UserCreate, db: Session = Depends(get_db)):
     return TokenResponse(access_token=token)
 
 
-@router.post("/login", response_model=TokenResponse, status_code=200)
+@router.post("/users/login", response_model=TokenResponse, status_code=200)
 def login_user(data: UserCreate, db: Session = Depends(get_db)):
     try:
         user = users_service.login_user(
@@ -49,6 +49,6 @@ def login_user(data: UserCreate, db: Session = Depends(get_db)):
 
     return TokenResponse(access_token=token)
 
-@router.get("/profile", response_model=UserRead, status_code=200)
+@router.get("/users/profile", response_model=UserRead, status_code=200)
 def get_my_profile(current_user: User = Depends(get_current_user)):
     return current_user

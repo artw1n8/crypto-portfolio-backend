@@ -8,7 +8,7 @@ from app.services import market_data as market_data_service
 
 router = APIRouter()
 
-@router.post("/create", response_model=AssetRead, status_code=201)
+@router.post("/assets/create", response_model=AssetRead, status_code=201)
 async def create_asset(data: AssetCreate,
                  current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     try:
@@ -41,7 +41,7 @@ async def create_asset(data: AssetCreate,
     asset.current_price = current_price[asset.coin_symbol]["usd"]
     return asset
 
-@router.post("/edit", response_model=AssetRead, status_code=200)
+@router.post("/assets/edit", response_model=AssetRead, status_code=200)
 async def edit_asset(data: AssetEdit,
                current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     try:
@@ -73,7 +73,7 @@ async def edit_asset(data: AssetEdit,
     asset.current_price = current_price[asset.coin_symbol]["usd"]
     return asset
 
-@router.post("/delete", status_code=204)
+@router.post("/assets/delete", status_code=204)
 def delete_asset(id: int,
                current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     try:
@@ -89,7 +89,7 @@ def delete_asset(id: int,
             detail="Asset not found",
         )
 
-@router.get("/get",response_model=AssetRead, status_code=200)
+@router.get("/assets/get",response_model=AssetRead, status_code=200)
 async def get_asset(id: int,
                current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     try:
@@ -117,7 +117,7 @@ async def get_asset(id: int,
     asset.current_price = current_price[asset.coin_symbol]["usd"]
     return asset
 
-@router.get("/getall", response_model=list[AssetRead], status_code=200)
+@router.get("/assets/getall", response_model=list[AssetRead], status_code=200)
 async def get_all_assets(current_user: User = Depends(get_current_user),
                    db: Session = Depends(get_db)):
     try:

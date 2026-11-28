@@ -19,7 +19,7 @@ class User(Base):
 class Asset(Base):
     __tablename__="asset"
     id: Mapped[int] = mapped_column(primary_key=True)
-    coin_symbol: Mapped[str] = mapped_column(unique=True, nullable=False)
+    coin_symbol: Mapped[str] = mapped_column(nullable=False)
     amount: Mapped[int] = mapped_column(nullable=False)
     buy_price: Mapped[Decimal] = mapped_column(nullable=False)
     buy_date: Mapped[datetime] = mapped_column(
@@ -34,7 +34,7 @@ class Asset(Base):
 class Alert(Base):
     __tablename__ = "alert"
     id: Mapped[int] = mapped_column(primary_key=True)
-    coin_symbol: Mapped[str] = mapped_column(unique=True, nullable=False)
+    coin_symbol: Mapped[str] = mapped_column( nullable=False)
     target_price: Mapped[Decimal] = mapped_column(nullable=False)
     is_active: Mapped[bool] = mapped_column(nullable=False)
 
